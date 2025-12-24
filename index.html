@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Lovee Lovee</title>
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)),
+             url("images/minions-bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+  color:#3b2f2f;
+}
+.card{
+  background:#f4f4a1;
+  border-radius:20px;
+  padding:30px;
+  max-width:700px;
+  width:95%;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.2);
+  z-index:2;
+  max-height:80vh;
+  overflow-y:auto;
+  position:relative;
+}
+.step{display:none;}
+.step.active{display:block;}
+h1{font-size:2.5rem;margin-bottom:15px;text-shadow:2px 2px #fff;}
+.tree{font-size:100px;cursor:pointer;transition:transform 0.3s;}
+.tree:hover{transform:scale(1.1);}
+button{
+  padding:12px 24px;
+  border-radius:999px;
+  border:none;
+  background:#3b3bff;
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  margin-top:16px;
+  transition:0.3s;
+}
+button:hover{background:#2a2aff;}
+.step img, .step video{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  border-radius:20px;
+  margin:16px 0;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+.lore{font-style:italic;opacity:0.9;margin-bottom:14px;}
+.progress{height:12px;background:rgba(59,59,255,.3);border-radius:999px;overflow:hidden;margin:14px 0;}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#3b3bff,#2a2aff);transition:0.3s;}
+.heart{font-size:3rem;cursor:pointer;margin:10px 0;}
+.time-display{font-size:1.1rem;margin:10px 0;color:#555;}
+.maze{display:grid;grid-template-columns:repeat(6,50px);gap:6px;justify-content:center;margin:14px 0;}
+.cell{width:50px;height:50px;background:rgba(59,59,255,.2);border-radius:8px;cursor:pointer;}
+.cell.ok{background:#3b3bff;pointer-events:none;}
+.message{font-size:1.2rem;line-height:1.8;margin-top:20px;min-height:220px;}
+.bye{font-size:1.5rem;margin-top:20px;}
+.snow{position:fixed;top:-20px;font-size:18px;animation:fall linear infinite;z-index:1;}
+@keyframes fall{to{transform:translateY(110vh);}}
+input{width:90%;padding:12px;border-radius:12px;border:1px solid #ccc;outline:none;margin-top:12px;text-align:center;}
+.card::-webkit-scrollbar{width:8px;}
+.card::-webkit-scrollbar-track{background:rgba(0,0,0,0.05);border-radius:4px;}
+.card::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.2);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- Slide 1: Title -->
+<div class="step active" id="s1">
+  <h1>Merry Christmas,<br>Lovee Lovee ❤️</h1>
+  <div class="tree" id="startTree">🎄</div>
+  <p>Click the Christmas tree to start</p>
+</div>
+
+<!-- Slide 2: Photos -->
+<div class="step" id="s2">
+  <div class="media">
+    <img src="images/photo1.jpg"/>
+    <img src="images/photo2.jpg"/>
+    <img src="images/photo3.jpg"/>
+    <p>It’s amazing how someone can come into your life and suddenly everything feels right.</p>
+  </div>
+  <button id="nextPhotosBtn">Proceed ❤️</button>
+</div>
+
+<!-- Slide 3: Heart obstacle -->
+<div class="step" id="s3">
+  <div class="lore">Obstacle 1: Fill the heart to proceed</div>
+  <p>Click the heart 10 times.</p>
+  <div class="heart" id="heart1">❤️</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="time-display" id="timer1">Time left: 10s</div>
+</div>
+
+<!-- Slide 4: Maze -->
+<div class="step" id="s4">
+  <div class="lore">Obstacle 2: Find the correct path</div>
+  <p>Click ONLY the correct path (6 boxes).</p>
+  <div class="maze" id="maze"></div>
+  <div class="time-display" id="timer2">Time left: 120s</div>
+</div>
+
+<!-- Slide 5: Video -->
+<div class="step" id="s5">
+  <video src="video/video.mp4" controls></video>
+  <button id="videoContinueBtn">Continue</button>
+</div>
+
+<!-- Slide 6: Riddle -->
+<div class="step" id="s6">
+  <div class="lore">Obstacle 3: Riddle Time!</div>
+  <p>I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I?</p>
+  <input id="w1"/>
+  <button id="check1Btn">Submit</button>
+</div>
+
+<!-- Slide 7: Fixed sentence -->
+<div class="step" id="s7">
+  <div class="lore">Obstacle 4: Complete the sentence</div>
+  <p>I ____ YOUU ASAWA KO</p>
+  <input id="w2"/>
+  <button id="check2Btn">Submit</button>
+</div>
+
+<!-- Slide 8: Multiple choice -->
+<div class="step" id="s8">
+  <div class="lore">Obstacle 5: Choose the correct answer(s)</div>
+  <p>Nickname sa cute.</p>
+  <button class="finishBtn">Sanj</button>
+  <button class="finishBtn">Sanji</button>
+  <button class="finishBtn">Sandy</button>
+</div>
+
+<!-- Slide 9: Pattern memory -->
+<div class="step" id="s9">
+  <div class="lore">Obstacle 6: Pattern Memory Challenge</div>
+  <p>Click the buttons in this sequence: ❤️ 💛 💚 💙 💜</p>
+  <div id="patternButtons">
+    <button data-val="❤️">❤️</button>
+    <button data-val="💛">💛</button>
+    <button data-val="💚">💚</button>
+    <button data-val="💙">💙</button>
+    <button data-val="💜">💜</button>
+  </div>
+  <button id="patternSubmit">Submit</button>
+</div>
+
+<!-- Slide 10: Quick typing -->
+<div class="step" id="s10">
+  <div class="lore">Obstacle 7: Quick typing challenge</div>
+  <p>Type YOU MEAN THE WORLD TO ME as fast as possible.</p>
+  <input id="w3"/>
+  <button id="quickTypeBtn">Submit</button>
+</div>
+
+<!-- Slide 11: Puzzle riddle -->
+<div class="step" id="s11">
+  <div class="lore">Obstacle 8: Puzzle challenge</div>
+  <p>Solve the hidden riddle — What is always with you, makes you smile, and never leaves?</p>
+  <input id="w4"/>
+  <button id="puzzleBtn">Submit</button>
+</div>
+
+<!-- Slide 12: Letter -->
+<div class="step" id="s12">
+  <div class="message" id="letterMsg">
+    <h2>Full Version Letter 🎁</h2>
+    <p>My dear love, reaching this point means you've completed all challenges! And as promised this is the full version of my message during the yes....</p>
+  </div> To read, copy this link and paste on other tab for the letter. https://gifft.me/o/l/dqzj7gmc5mw4pvm0ick6ssre 
+
+  <button id="letterContinueBtn">Continue to final gift</button>
+</div>
+
+<!-- Slide 13: Password -->
+<div class="step" id="s13">
+  <div class="lore">Final Obstacle: Enter the secret password</div>
+  <p>Enter the secret code to unlock your full gift</p>
+  <input id="passwordInput" placeholder="MMDD"/>
+  <button id="passwordBtn">Submit</button>
+</div>
+
+<!-- Slide 14: Final message -->
+<div class="step" id="s14">
+  <div class="message" id="msgDiv"></div>
+  <button id="closeGiftBtn" style="margin-top:20px;">Are you ready to close this gift 🎁</button>
+</div>
+
+<!-- Slide 15: Bye -->
+<div class="step" id="s15">
+  <img src="images/photo4.jpg"/>
+  <div class="bye">Happy Holidays, Love ❤️<br> You mean the world to me 😘</div>
+</div>
+
+</div>
+
+<script>
+// Navigation
+let cur=1;
+function go(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('active');
+}
+
+// Music
+const bgMusic=document.getElementById('bgMusic');
+document.getElementById('startTree').addEventListener('click',()=>{bgMusic.play(); go(2);});
+document.getElementById('nextPhotosBtn').addEventListener('click',()=>{go(3);});
+
+// Heart
+let heartProgress=0;
+const heartBar=document.getElementById('bar');
+const heart=document.getElementById('heart1');
+heart.addEventListener('click',()=>{heartProgress+=10; heartBar.style.width=heartProgress+'%'; if(heartProgress>=100) go(4);});
+let time1=10;
+const timer1=setInterval(()=>{time1--; document.getElementById('timer1').textContent='Time left: '+time1+'s'; if(time1<=0){clearInterval(timer1); alert('Time up! Try again.'); heartProgress=0; heartBar.style.width='0%'; time1=10;}},1000);
+
+// Maze
+const maze=document.getElementById('maze');
+let correct=[];
+function buildMaze(){
+  maze.innerHTML=''; correct=[]; let c=0;
+  while(correct.length<6){let r=Math.floor(Math.random()*36); if(!correct.includes(r)) correct.push(r);}
+  for(let i=0;i<36;i++){
+    const cell=document.createElement('div'); cell.className='cell';
+    cell.onclick=()=>{if(correct.includes(i)&&!cell.classList.contains('ok')){cell.classList.add('ok'); c++; if(c===correct.length) go(5);} else {cell.style.pointerEvents='none'; cell.style.opacity='0.3';}};
+    maze.appendChild(cell);
+  }
+}
+buildMaze();
+let time2=120;
+const timer2=setInterval(()=>{time2--; document.getElementById('timer2').textContent='Time left: '+time2+'s'; if(time2<=0){clearInterval(timer2); alert('Time up! Try again.'); buildMaze(); time2=120;}},1000);
+
+// Video
+document.getElementById('videoContinueBtn').addEventListener('click',()=>{go(6);});
+
+// Riddle
+const w1=document.getElementById('w1'); let clueCount=0;
+const clues=["Hint 1: You can hear me, but I have no mouth.","Hint 2: I have no body but come alive with wind.","Hint 3: I repeat sounds you make.","Hint 4: I am called 'echo'."];
+document.getElementById('check1Btn').addEventListener('click',()=>{
+  if(w1.value.toLowerCase().includes('echo')) go(7);
+  else {if(clueCount<clues.length){alert(clues[clueCount]); clueCount++;}else{alert("Think carefully, it's something you hear again.");}}
+});
+
+// Fixed sentence
+const w2=document.getElementById('w2');
+document.getElementById('check2Btn').addEventListener('click',()=>{if(w2.value.toLowerCase()==='miss') go(8); else alert('Try again 😘');});
+
+// Multiple choice
+document.querySelectorAll('.finishBtn').forEach(btn=>{btn.addEventListener('click',()=>{go(9);});});
+
+// Pattern memory
+let patternSequence=['❤️','💛','💚','💙','💜'], userSequence=[];
+document.querySelectorAll('#patternButtons button').forEach(btn=>{btn.addEventListener('click',()=>{userSequence.push(btn.dataset.val);});});
+document.getElementById('patternSubmit').addEventListener('click',()=>{
+  if(userSequence.join('')===patternSequence.join('')) go(10); else{alert('Wrong sequence, try again.'); userSequence=[];}
+});
+
+// Quick typing
+const w3=document.getElementById('w3');
+document.getElementById('quickTypeBtn').addEventListener('click',()=>{if(w3.value.toUpperCase()==='YOU MEAN THE WORLD TO ME') go(11); else alert('Try again!');});
+
+// Puzzle
+const w4=document.getElementById('w4'); let puzzleClueCount=0;
+const puzzleClues=["Hint 1: It's something that stays with you every day.","Hint 2: You feel happy when it's around.","Hint 3: You can’t touch it physically, but you can feel it.","Hint 4: It's called 'love'."];
+document.getElementById('puzzleBtn').addEventListener('click',()=>{
+  if(w4.value.toLowerCase().includes('love')) go(12);
+  else{if(puzzleClueCount<puzzleClues.length){alert(puzzleClues[puzzleClueCount]); puzzleClueCount++;}else{alert("Think carefully, it's always in your heart.");}}
+});
+
+// Letter continue
+document.getElementById('letterContinueBtn').addEventListener('click',()=>{go(13);});
+
+// Password
+document.getElementById('passwordBtn').addEventListener('click',()=>{
+  const pw=document.getElementById('passwordInput').value;
+  if(pw==='0124'){go(14); typeWriter();}else{alert('Think carefully, it’s your birthday!');}
+});
+
+// Typewriter
+const msg=document.getElementById('msgDiv');
+function typeWriter(){
+  const t=`Love Love ❤️\n\nIf you reached this, it means you finished all the challenges.\nPaste think link on another tab for the letter.\nhttps://gifft.me/o/xt/qpfvmm86fwc09pa34hw4mt9z`;
+  let i=0; msg.textContent='';
+  const x=setInterval(()=>{msg.textContent+=t[i]; i++; if(i>=t.length) clearInterval(x);},40);
+}
+
+// Close gift
+document.getElementById('closeGiftBtn').addEventListener('click',()=>{go(15);});
+
+// Snow
+setInterval(()=>{
+  const s=document.createElement('div'); s.className='snow';
+  s.textContent=Math.random()<0.5?'❄️':'🍌';
+  s.style.left=Math.random()*window.innerWidth+'px';
+  s.style.animationDuration=(Math.random()*3+3)+'s';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
